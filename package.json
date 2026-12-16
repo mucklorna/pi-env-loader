@@ -1,0 +1,39 @@
+{
+  "name": "pi-env-loader",
+  "version": "0.1.0",
+  "description": "Load dotenv files into pi sessions. Variables reach the shell tool, CLIs like glab, and ${VAR} substitution in mcp.json, scoped to pi.",
+  "type": "module",
+  "license": "MIT",
+  "author": "mucklorna",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mucklorna/pi-env-loader.git"
+  },
+  "homepage": "https://github.com/mucklorna/pi-env-loader#readme",
+  "bugs": {
+    "url": "https://github.com/mucklorna/pi-env-loader/issues"
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "dotenv",
+    "environment",
+    "secrets"
+  ],
+  "files": [
+    "extensions",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/env-loader.ts"
+    ]
+  },
+  "scripts": {
+    "test": "bun test",
+    "test:coverage": "bun test --coverage",
+    "typecheck": "node tests/typecheck.mjs"
+  }
+}

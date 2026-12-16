@@ -1,0 +1,10 @@
+node_modules/
+*.log
+.DS_Store
+coverage/
+*.tsbuildinfo
+
+# Local secrets: dotenv files must never be committed
+.env
+.env.*
+!.env.example

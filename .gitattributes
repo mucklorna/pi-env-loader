@@ -1,0 +1,3 @@
+# Normalize all text files to LF in the repository and in the working tree,
+# independent of the machine's core.autocrlf. See `git help gitattributes`.
+* text=auto eol=lf

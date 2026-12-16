@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Run tests
+        run: bun test
+
+      - name: Run tests with coverage
+        if: matrix.os == 'ubuntu-latest'
+        run: bun test --coverage
+
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install type-check dependencies
+        run: >-
+          npm install --no-save --no-package-lock
+          typescript@7.0.2
+          @types/node@22.19.19
+          @earendil-works/pi-coding-agent@1.10.0
+
+      - name: Typecheck extension against pi 1.10.0
+        run: node tests/typecheck.mjs
