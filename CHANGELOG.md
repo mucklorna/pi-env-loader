@@ -25,6 +25,8 @@ project adheres to [Semantic Versioning](https://semver.org/).
   Dependabot configuration, `.editorconfig`, CI (Linux/Windows tests plus
   typecheck), CodeQL, and Release workflows, labels/topics guidance, and README
   status badges.
+- Expanded package keywords and repository topics for pi.dev package discovery
+  (`pi-package`, `pi-extension`, `pi-coding-agent`, dotenv, environment, MCP).
 
 ### Fixed
 

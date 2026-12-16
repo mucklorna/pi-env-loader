@@ -16,9 +16,16 @@
   "keywords": [
     "pi-package",
     "pi-extension",
+    "pi-coding-agent",
+    "pi",
     "dotenv",
+    "dotenv-loader",
     "environment",
-    "secrets"
+    "environment-variables",
+    "secrets",
+    "mcp",
+    "typescript",
+    "ai-agents"
   ],
   "files": [
     "extensions",
