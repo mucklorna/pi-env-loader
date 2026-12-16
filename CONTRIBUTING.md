@@ -39,6 +39,26 @@ The extension itself has no runtime npm dependencies: runtime code may import
 only `node:*` builtins and use `import type` from
 `@earendil-works/pi-coding-agent`.
 
+## Branching model
+
+This repository uses GitHub Flow (trunk-based), which fits a small, fast-CI
+project better than long-lived GitFlow branches:
+
+- `main` is always releasable and protected; do not push to it directly.
+- Create short-lived branches from `main`: `feat/<slug>`, `fix/<slug>`,
+  `docs/<slug>`, or `chore/<slug>`.
+- Open a pull request into `main`; wait for CI and review, then squash merge
+  with a Conventional Commit title and delete the branch.
+- Releases are annotated tags `vMAJOR.MINOR.PATCH` on `main`; the `Release`
+  workflow creates the GitHub Release. Hotfixes use `fix/<slug>` on `main` and
+  a patch tag.
+
+See [docs/MAINTAINING.md](docs/MAINTAINING.md) for the maintainer checklist,
+recommended branch-protection rules, and the release process.
+
+By participating in this project you agree to the
+[Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## Guidelines
 
 - Keep behavior changes and refactorings separate, and add a failing test before
@@ -59,4 +79,4 @@ only `node:*` builtins and use `import type` from
 ## Reporting security issues
 
 Please do not open a public issue for a vulnerability. See
-[SECURITY.md](../SECURITY.md) for private reporting.
+[SECURITY.md](SECURITY.md) for private reporting.

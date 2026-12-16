@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/mucklorna/pi-env-loader/security/advisories/new
+    about: Please report vulnerabilities privately instead of opening a public issue.
+  - name: Read the architecture and limitations
+    url: https://github.com/mucklorna/pi-env-loader/blob/main/docs/ARCHITECTURE.md
+    about: Check the design decisions, non-goals, and known limitations first.

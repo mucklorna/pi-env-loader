@@ -10,6 +10,8 @@
 [![Platforms](https://img.shields.io/badge/CI-Linux%20%7C%20Windows-blue)](https://github.com/mucklorna/pi-env-loader/actions/workflows/ci.yml)
 [![Last commit](https://img.shields.io/github/last-commit/mucklorna/pi-env-loader)](https://github.com/mucklorna/pi-env-loader/commits/main)
 [![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-fe5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
 
 Load dotenv files into [pi](https://pi.dev) sessions. The variables reach every
 child process pi spawns — the `bash`/`powershell` tools, CLIs such as `glab`,
@@ -40,8 +42,12 @@ pi -e ./extensions/env-loader.ts
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — module map, lifecycle,
   design decisions, testing strategy.
 - [CHANGELOG.md](CHANGELOG.md) — notable changes.
-- [CONTRIBUTING.md](CONTRIBUTING.md) — development setup and guidelines.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — development setup, guidelines, and
+  branching model.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) — community standards.
 - [SECURITY.md](SECURITY.md) — threat model and private vulnerability reporting.
+- [docs/MAINTAINING.md](docs/MAINTAINING.md) — branch-protection settings and
+  release checklist for maintainers.
 
 ## Files
 

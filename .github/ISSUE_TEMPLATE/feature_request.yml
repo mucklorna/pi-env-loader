@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest an improvement or a new capability for pi-env-loader.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the non-goals and known limitations in
+        [docs/ARCHITECTURE.md](https://github.com/mucklorna/pi-env-loader/blob/main/docs/ARCHITECTURE.md)
+        and the README before requesting a change.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior or configuration you would like.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds or other designs you considered.
+  - type: textarea
+    id: scope
+    attributes:
+      label: Impact and scope
+      description: Which platforms, dotenv syntax, or pi events are affected?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: This request respects the project's no-runtime-dependency constraint.
+          required: true
+        - label: I searched existing issues and the documentation.
+          required: true

@@ -1,9 +1,30 @@
 # Changelog
 
 All notable changes to this project are documented in this file. The format is
-based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
+project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.1.0] - 2026-12-16
+
+### Added
+
+- Initial implementation: dotenv parser, `${VAR}` expansion, `!command` values,
+  precedence rules, denylist, trusted-project gating, and quiet-by-default
+  reporting.
+- `owned` option on `applyEnvFiles` and `releaseOwnedEnv` for refreshing and
+  cleaning up loader-written values.
+- Testable `handleSessionStart`, `report`, and `resolveAgentDir` seams plus 66
+  tests covering lifecycle, trust gating, denylist, diagnostics, parser edge
+  cases, and the real default file reader and shell runner (100% line/function
+  coverage of the extension).
+- English README, `docs/ARCHITECTURE.md`, `CONTRIBUTING.md`, `SECURITY.md`,
+  `CODE_OF_CONDUCT.md`, and `docs/MAINTAINING.md`.
+- GitHub community files: issue forms, pull request template, `CODEOWNERS`,
+  Dependabot configuration, `.editorconfig`, CI (Linux/Windows tests plus
+  typecheck), CodeQL, and Release workflows, labels/topics guidance, and README
+  status badges.
 
 ### Fixed
 
@@ -34,26 +55,10 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   use a consistent `file: line N:` format; missing `${VAR}` names are reported
   once.
 
-### Added
-
-- `owned` option on `applyEnvFiles` and `releaseOwnedEnv` for refreshing and
-  cleaning up loader-written values.
-- Testable `handleSessionStart`, `report`, and `resolveAgentDir` seams plus
-  tests covering lifecycle, trust gating, denylist, diagnostics, parser edge
-  cases, and the real default file reader and shell runner (100% line/function
-  coverage of the extension).
-- `CHANGELOG.md`; README, `docs/ARCHITECTURE.md`, `CONTRIBUTING.md`, and
-  `SECURITY.md` in English.
-- GitHub Actions CI (tests on Linux and Windows, typecheck against pi) and
-  GitHub repository metadata/badges.
-
 ### Changed
 
 - `tests/typecheck.mjs` checks that `tsc` and `@types/node` are available, logs
   the TypeScript version, handles spawn errors, and cleans up its temp config.
 
-## [0.1.0]
-
-Initial implementation: dotenv parser, `${VAR}` expansion, `!command` values,
-precedence rules, denylist, trusted-project gating, and quiet-by-default
-reporting.
+[Unreleased]: https://github.com/mucklorna/pi-env-loader/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/mucklorna/pi-env-loader/releases/tag/v0.1.0
