@@ -3,6 +3,8 @@
 [![CI](https://github.com/mucklorna/pi-env-loader/actions/workflows/ci.yml/badge.svg)](https://github.com/mucklorna/pi-env-loader/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![pi extension](https://img.shields.io/badge/pi-extension-blue)](https://pi.dev)
+[![npm version](https://img.shields.io/npm/v/pi-env-loader)](https://www.npmjs.com/package/pi-env-loader)
+[![npm downloads](https://img.shields.io/npm/dw/pi-env-loader)](https://www.npmjs.com/package/pi-env-loader)
 [![Tests](https://img.shields.io/badge/tests-66%20passing-brightgreen)](tests/env-loader.test.ts)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](tests/env-loader.test.ts)
 [![Runtime: Bun >=1.4](https://img.shields.io/badge/runtime-Bun%20%3E%3D1.4-black?logo=bun&logoColor=white)](https://bun.sh)
@@ -26,6 +28,14 @@ tool builds the child environment from `process.env` at command time, so setting
 `process.env` from an extension scopes the variables to pi.
 
 ## Install
+
+From npm:
+
+```bash
+pi install npm:pi-env-loader
+```
+
+From GitHub:
 
 ```bash
 pi install git:github.com/mucklorna/pi-env-loader

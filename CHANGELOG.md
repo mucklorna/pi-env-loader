@@ -6,6 +6,17 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Published to npm as `pi-env-loader@0.1.0`; install with
+  `pi install npm:pi-env-loader`.
+
+### Changed
+
+- The `Release` workflow now publishes tagged versions to npm with provenance
+  through GitHub Actions OIDC trusted publishing before creating the GitHub
+  Release.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added
