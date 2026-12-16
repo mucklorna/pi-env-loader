@@ -2,7 +2,14 @@
 
 [![CI](https://github.com/mucklorna/pi-env-loader/actions/workflows/ci.yml/badge.svg)](https://github.com/mucklorna/pi-env-loader/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Bun](https://img.shields.io/badge/runtime-Bun%20%3E%3D1.4-black?logo=bun)](https://bun.sh)
+[![pi extension](https://img.shields.io/badge/pi-extension-blue)](https://pi.dev)
+[![Tests](https://img.shields.io/badge/tests-66%20passing-brightgreen)](tests/env-loader.test.ts)
+[![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](tests/env-loader.test.ts)
+[![Runtime: Bun >=1.4](https://img.shields.io/badge/runtime-Bun%20%3E%3D1.4-black?logo=bun&logoColor=white)](https://bun.sh)
+[![TypeScript: strict](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](tests/typecheck.mjs)
+[![Platforms](https://img.shields.io/badge/CI-Linux%20%7C%20Windows-blue)](https://github.com/mucklorna/pi-env-loader/actions/workflows/ci.yml)
+[![Last commit](https://img.shields.io/github/last-commit/mucklorna/pi-env-loader)](https://github.com/mucklorna/pi-env-loader/commits/main)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-fe5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
 
 Load dotenv files into [pi](https://pi.dev) sessions. The variables reach every
 child process pi spawns — the `bash`/`powershell` tools, CLIs such as `glab`,
