@@ -6,14 +6,16 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-16
+
 ### Added
 
-- Published to npm as `pi-env-loader@0.1.0`; install with
-  `pi install npm:pi-env-loader`.
+- npm distribution: `pi install npm:pi-env-loader`, plus npm install
+  instructions and version/download badges in the README.
 
 ### Changed
 
-- The `Release` workflow now publishes tagged versions to npm with provenance
+- The `Release` workflow publishes tagged versions to npm with provenance
   through GitHub Actions OIDC trusted publishing before creating the GitHub
   Release.
 
@@ -76,5 +78,6 @@ project adheres to [Semantic Versioning](https://semver.org/).
   falls back to global `tsc`; CI workflows use SHA-256-capable
   `actions/checkout@v7` and `actions/setup-node@v7`.
 
-[Unreleased]: https://github.com/mucklorna/pi-env-loader/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/mucklorna/pi-env-loader/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/mucklorna/pi-env-loader/releases/tag/v0.1.1
 [0.1.0]: https://github.com/mucklorna/pi-env-loader/releases/tag/v0.1.0

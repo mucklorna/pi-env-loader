@@ -1,6 +1,6 @@
 {
   "name": "pi-env-loader",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Load dotenv files into pi sessions. Variables reach the shell tool, CLIs like glab, and ${VAR} substitution in mcp.json, scoped to pi.",
   "type": "module",
   "license": "MIT",
