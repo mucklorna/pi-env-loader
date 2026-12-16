@@ -6,6 +6,12 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- The `Release` workflow fails fast when the pushed tag does not match the
+  `package.json` version, and skips the npm publish and GitHub release steps
+  when they already exist, so a re-run tag is safe.
+
 ## [0.1.1] - 2026-12-16
 
 ### Added
