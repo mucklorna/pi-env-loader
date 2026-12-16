@@ -61,6 +61,9 @@ project adheres to [Semantic Versioning](https://semver.org/).
 
 - `tests/typecheck.mjs` checks that `tsc` and `@types/node` are available, logs
   the TypeScript version, handles spawn errors, and cleans up its temp config.
+- `tests/typecheck.mjs` prefers a local `node_modules/typescript` binary and
+  falls back to global `tsc`; CI workflows use SHA-256-capable
+  `actions/checkout@v7` and `actions/setup-node@v7`.
 
 [Unreleased]: https://github.com/mucklorna/pi-env-loader/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/mucklorna/pi-env-loader/releases/tag/v0.1.0

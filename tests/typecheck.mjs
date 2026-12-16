@@ -56,12 +56,21 @@ if (!existsSync(join(typesRoot, "node"))) {
   throw new Error(`@types/node not found in ${typesRoot}. Install @types/node or a pi release with its types.`);
 }
 
-const tscVersion = spawnSync("tsc", ["--version"], { encoding: "utf8", shell: true });
+const localTsc = join(repoRoot, "node_modules", "typescript", "bin", "tsc");
+const useLocalTsc = existsSync(localTsc);
+const runTsc = (args, options) =>
+  useLocalTsc
+    ? spawnSync(process.execPath, [localTsc, ...args], options)
+    : spawnSync("tsc", args, { ...options, shell: true });
+
+const tscVersion = runTsc(["--version"], { encoding: "utf8" });
 if (tscVersion.error || tscVersion.status !== 0) {
-  console.error("tsc is not available. Install TypeScript globally (npm i -g typescript) and retry.");
+  console.error(
+    "tsc is not available. Install TypeScript globally (npm i -g typescript) or locally in node_modules and retry.",
+  );
   process.exit(1);
 }
-console.log(`Using ${tscVersion.stdout.trim()}`);
+console.log(`Using ${tscVersion.stdout.trim()} (${useLocalTsc ? "local" : "global"})`);
 const majorMatch = /Version\s+(\d+)/.exec(tscVersion.stdout);
 const major = majorMatch ? Number(majorMatch[1]) : NaN;
 if (!Number.isFinite(major) || major < 5) {
@@ -96,7 +105,10 @@ try {
   );
 
   console.log(`Type-checking against pi ${version}`);
-  const result = spawnSync("tsc", ["-p", `"${configPath}"`], { stdio: "inherit", shell: true });
+  const result = runTsc(
+    ["-p", useLocalTsc ? configPath : `"${configPath}"`],
+    { stdio: "inherit" },
+  );
   if (result.error) {
     console.error(`Failed to run tsc: ${result.error.message}`);
   } else {
