@@ -48,6 +48,20 @@ Configure these once in the repository settings (not stored in git):
 
 ## Release checklist
 
+Publishing uses npm **Trusted Publishing** from GitHub Actions (OIDC), so no
+long-lived npm token is stored in the repository. Configure the trusted
+publisher once on npmjs.com:
+
+- package: `pi-env-loader` → Settings → Trusted publishing → GitHub Actions;
+- repository: `mucklorna/pi-env-loader`;
+- workflow filename: `release.yml`;
+- allowed action: `npm publish` (or `npm stage publish` if you prefer manual 2FA
+  approval of staged releases).
+
+Note: npm does not allow a granular access token that bypasses 2FA to manage
+trusted publishers; configure it through the npmjs.com package settings or a
+web-login session.
+
 1. Update `package.json` version and move `CHANGELOG.md` entries under the new
    version with the release date; add compare links.
 2. Run locally:
@@ -61,14 +75,18 @@ Configure these once in the repository settings (not stored in git):
    ```bash
    git tag -a vX.Y.Z -m "vX.Y.Z"
    ```
-5. Push `main` and the tag:
+5. Open a PR for the release commit and merge it after CI passes (main is
+   protected by a ruleset). Then push the tag:
    ```bash
-   git push origin main
    git push origin vX.Y.Z
    ```
-6. The `Release` workflow runs tests and creates a GitHub Release with
-   generated notes from the tag.
-7. Verify the CI run, CodeQL analysis, and the published release page.
+6. The `Release` workflow runs tests, publishes the package to npm with
+   provenance (`npm publish --provenance --access public`), and creates a
+   GitHub Release with generated notes from the tag.
+7. Verify `npm view pi-env-loader@X.Y.Z`, the CI run, CodeQL analysis, and the
+   published release page.
+8. For the first publication of a brand-new minor/major version, confirm the
+   npm package page and the pi.dev package gallery list it.
 
 ## Triage labels
 
